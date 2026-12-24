@@ -1,4 +1,6 @@
-# Desktop power switch for Apple Home
+# PC Remote Start
+
+Start or shut down your desktop PC from Apple Home, like the remote start on a car.
 
 An ESP32 shows up in Apple Home as a switch called "Desktop". Turning it on or off presses the PC's power button, and the switch always shows whether the PC is really on, even when someone uses the button on the case.
 
@@ -48,8 +50,8 @@ arduino-cli lib install HomeSpan
 Plug the ESP32 into the computer and run:
 
 ```bash
-git clone https://github.com/ShuyuLiu-Will/pc-switch.git
-cd pc-switch
+git clone https://github.com/ShuyuLiu-Will/pc-remote-start.git
+cd pc-remote-start
 arduino-cli compile -u -p /dev/ttyUSB0
 ```
 
@@ -113,7 +115,7 @@ This is the same circuit as a diagram:
 
 ![Wiring diagram](wiring.svg)
 
-The KiCad schematic, with the reason for each part written next to it, is `kicad/pc-switch.kicad_sch`. `kicad/pc-switch.pdf` is the same sheet for viewing without KiCad.
+The KiCad schematic, with the reason for each part written next to it, is `kicad/pc-remote-start.kicad_sch`. `kicad/pc-remote-start.pdf` is the same sheet for viewing without KiCad.
 
 ## 5. Test it
 

@@ -1,4 +1,4 @@
 (sym_lib_table
   (version 7)
-  (lib (name "pc-switch")(type "KiCad")(uri "${KIPRJMOD}/pc-switch.kicad_sym")(options "")(descr ""))
+  (lib (name "pc-remote-start")(type "KiCad")(uri "${KIPRJMOD}/pc-remote-start.kicad_sym")(options "")(descr ""))
 )

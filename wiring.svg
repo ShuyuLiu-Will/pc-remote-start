@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" width="1200" height="790" font-family="Helvetica, Arial, sans-serif">
   <rect width="1200" height="790" fill="#ffffff"/>
-  <text x="40" y="48" font-size="24" font-weight="700" fill="#1f2933">Desktop power switch wiring</text>
+  <text x="40" y="48" font-size="24" font-weight="700" fill="#1f2933">PC Remote Start wiring</text>
   <text x="40" y="76" font-size="16" fill="#52606d">ESP32 (Jaycar XC3800) to ROG Crosshair X870E Dark Hero</text>
 
   <!-- ESP32, chip side up with the USB plug at the top -->
