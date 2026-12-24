@@ -9,6 +9,7 @@
 <p align="center">
   <a href="docs/build-guide.md">Build guide</a> &nbsp;•&nbsp;
   <a href="#what-you-need">Parts</a> &nbsp;•&nbsp;
+  <a href="#the-circuit-board">Circuit board</a> &nbsp;•&nbsp;
   <a href="#the-circuit">Schematic</a> &nbsp;•&nbsp;
   <a href="firmware/pc-remote-start/pc-remote-start.ino">Firmware</a> &nbsp;•&nbsp;
   <a href="docs/build-guide.md#if-something-is-wrong">Troubleshooting</a>
@@ -59,7 +60,23 @@ The **[build guide](docs/build-guide.md)** shows every step with pictures.
   <a href="docs/build-guide.md"><img src="docs/images/breadboard.png" alt="Breadboard layout, with the hole for every part and lead" width="500"></a>
 </p>
 
-Blue is the power button and orange is the power light in every picture.
+Blue is the power button and orange is the power light in the breadboard pictures.
+
+## The circuit board
+
+The breadboard is for trying it out. This board does the same job without loose wires, and it's only 47 x 40 mm.
+
+<p align="center">
+  <a href="docs/board-guide.md"><img src="docs/images/board.jpg" alt="A small black circuit board with a USB-C socket, an ESP32, and plugs for the PC case and the motherboard" width="720"></a>
+</p>
+
+- **USB-C** for power.
+- **Plugs instead of loose wires.** The case's plugs go straight onto the board, and two cables go to the motherboard.
+- **The reset button and drive light too.** Everything on the case keeps working, even when the board has no power.
+- **Wi-Fi setup from a phone.** You only need a computer once, to load the firmware.
+- **Two halves that never touch.** Only light crosses the 4 mm gap in the middle.
+
+The **[circuit board guide](docs/board-guide.md)** shows how to order it with the parts soldered on, and how to fit it. The picture is made from the design files. The board passes all of KiCad's checks, but **nobody has built one yet**.
 
 ## How it behaves
 
@@ -88,7 +105,8 @@ The [full schematic (PDF)](hardware/pc-remote-start.pdf) explains why each part 
 | Folder | What's inside |
 |---|---|
 | [`firmware/pc-remote-start`](firmware/pc-remote-start) | The ESP32's program, made with [HomeSpan](https://github.com/HomeSpan/HomeSpan) |
-| [`hardware`](hardware) | The KiCad schematic and its PDF |
-| [`docs`](docs) | The build guide, and its pictures as SVG files you can edit |
+| [`hardware`](hardware) | The breadboard circuit as a KiCad schematic and a PDF |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad files, a 3D model, and the files for the factory |
+| [`docs`](docs) | The guides and their pictures. The drawings are SVG files you can edit. |
 
 <sub>This project isn't connected with Apple, ASUS or Jaycar.</sub>

@@ -1,2 +1,5 @@
 build/
 *.kicad_prl
+*.lck
+fp-info-cache
+*-backups/

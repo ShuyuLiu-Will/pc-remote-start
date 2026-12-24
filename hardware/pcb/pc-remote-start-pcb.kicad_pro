@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "filename": "pc-remote-start-pcb.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "silk_line_width": 0.15,
+        "silk_text_size_h": 1.0,
+        "silk_text_size_v": 1.0,
+        "silk_text_thickness": 0.15
+      },
+      "rule_severities": {
+        "text_thickness": "ignore"
+      },
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.5,
+        "min_through_hole_diameter": 0.3,
+        "min_via_annular_width": 0.1,
+        "min_copper_edge_clearance": 0.4,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_silk_clearance": 0.0,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.1,
+        "min_resolved_spokes": 1,
+        "solder_mask_to_copper_clearance": 0.0
+      },
+      "track_widths": [
+        0.0,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.3
+        }
+      ]
+    }
+  },
+  "net_settings": {
+    "meta": {
+      "version": 5
+    },
+    "classes": [
+      {
+        "name": "Default",
+        "priority": 2147483647,
+        "clearance": 0.2,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "PC",
+        "priority": 0,
+        "clearance": 0.2,
+        "track_width": 0.3,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      },
+      {
+        "name": "ESP32",
+        "priority": 1,
+        "clearance": 0.2,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)"
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "PC",
+        "pattern": "/HDD_LED+"
+      },
+      {
+        "netclass": "PC",
+        "pattern": "/HDD_LED-"
+      },
+      {
+        "netclass": "PC",
+        "pattern": "/PC_GND"
+      },
+      {
+        "netclass": "PC",
+        "pattern": "/PIN9"
+      },
+      {
+        "netclass": "PC",
+        "pattern": "/PWR_BTN"
+      },
+      {
+        "netclass": "PC",
+        "pattern": "/PWR_LED+"
+      },
+      {
+        "netclass": "PC",
+        "pattern": "/PWR_LED-"
+      },
+      {
+        "netclass": "PC",
+        "pattern": "/RESET"
+      },
+      {
+        "netclass": "PC",
+        "pattern": "Net-(U7-Pad1)"
+      },
+      {
+        "netclass": "PC",
+        "pattern": "Net-(R16-Pad1)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/CC1"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/CC2"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/EN"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/ESP_D+"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/ESP_D-"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/IO2"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/IO8"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/LIGHT"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/PRESS_POWER"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/PRESS_RESET"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/RX"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/SETUP"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/STATUS"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/TX"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/USB_D+"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "/USB_D-"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "Net-(C6-Pad1)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "Net-(C6-Pad2)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "Net-(C7-Pad1)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "Net-(C7-Pad2)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "Net-(D1-K)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "Net-(R12-Pad1)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "Net-(R12-Pad2)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "Net-(R15-Pad1)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "Net-(R15-Pad2)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "Net-(R3-Pad1)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "Net-(R4-Pad1)"
+      },
+      {
+        "netclass": "ESP32",
+        "pattern": "VBUS"
+      }
+    ]
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [],
+  "text_variables": {}
+}

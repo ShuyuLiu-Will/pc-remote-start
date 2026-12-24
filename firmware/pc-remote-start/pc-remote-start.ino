@@ -1,7 +1,22 @@
 #include "HomeSpan.h"
 
+#if CONFIG_IDF_TARGET_ESP32C3
+// pins on the circuit board
+const int BUTTON_PIN = 4;
+const int RESET_PIN = 5;
+const int LED_PIN = 6;
+const int LED_MODE = INPUT;
+const int STATUS_PIN = 7;
+const int SETUP_PIN = 9;
+
+// true adds a second switch that presses the reset button
+const bool RESET_SWITCH = false;
+#else
+// pins on the breadboard
 const int BUTTON_PIN = 26;
 const int LED_PIN = 27;
+const int LED_MODE = INPUT_PULLUP;
+#endif
 
 // all times in ms
 const int PRESS_TIME = 300;
@@ -23,7 +38,7 @@ struct PowerSwitch : Service::Switch {
     power = new Characteristic::On(false);
     pinMode(BUTTON_PIN, OUTPUT);
     digitalWrite(BUTTON_PIN, LOW);
-    pinMode(LED_PIN, INPUT_PULLUP);
+    pinMode(LED_PIN, LED_MODE);
   }
 
   // press only if the PC is in the wrong state and not still reacting to the last press
@@ -64,15 +79,60 @@ struct PowerSwitch : Service::Switch {
   }
 };
 
+#if CONFIG_IDF_TARGET_ESP32C3
+struct ResetSwitch : Service::Switch {
+  SpanCharacteristic *power;
+  bool pressNeeded = false;
+
+  ResetSwitch() : Service::Switch() {
+    power = new Characteristic::On(false);
+    new Characteristic::ConfiguredName("Restart");
+  }
+
+  boolean update() override {
+    pressNeeded = power->getNewVal();
+    return true;
+  }
+
+  void loop() override {
+    if (pressNeeded) {
+      LOG0("Pressing the reset button\n");
+      digitalWrite(RESET_PIN, HIGH);
+      delay(PRESS_TIME);
+      digitalWrite(RESET_PIN, LOW);
+      pressNeeded = false;
+    }
+
+    // jump back to off, like a real button
+    if (power->getVal() && power->timeVal() > 1000) power->setVal(false);
+  }
+};
+#endif
+
 void setup() {
   Serial.begin(115200);
 
   // restart the board by itself if it ever hangs
   homeSpan.enableWatchdog(20);
+
+#if CONFIG_IDF_TARGET_ESP32C3
+  pinMode(RESET_PIN, OUTPUT);
+  digitalWrite(RESET_PIN, LOW);
+
+  // without Wi-Fi details, the board opens its own network so a phone can set it up
+  homeSpan.setStatusPin(STATUS_PIN);
+  homeSpan.setControlPin(SETUP_PIN);
+  homeSpan.setApSSID("PC Remote Start");
+  homeSpan.enableAutoStartAP();
+#endif
+
   homeSpan.begin(Category::Switches, "Desktop");
 
   SPAN_ACCESSORY();
   new PowerSwitch();
+#if CONFIG_IDF_TARGET_ESP32C3
+  if (RESET_SWITCH) new ResetSwitch();
+#endif
 }
 
 void loop() {

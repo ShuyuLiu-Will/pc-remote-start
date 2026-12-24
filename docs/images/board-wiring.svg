@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1128" width="1000" height="1128" font-family="Inter, Helvetica, Arial, sans-serif">
+<title>How to connect the board</title>
+<desc>The board's USB-C socket goes to a USB port that stays on while the PC is off, or to a phone charger. The CASE pins take the PC case's plugs: power switch, reset switch, power light and drive light, with pin 10 cut off. The 4-wire cable goes to the F_PANEL row with the gap: PWR_LED+ yellow, PWR_LED- blue, PWR_BTN red, GND black. The 5-wire cable goes to the other row: HDD_LED+ yellow, HDD_LED- blue, GND black, RESET red, NC green.</desc>
+<rect x="1.5" y="1.5" width="997" height="1125" rx="20" fill="#0d1117" stroke="#30363d" stroke-width="3"/>
+<path d="M44 580 L342.384 580 L358.384 525.44 L374.384 580 L404 580 a16 16 0 0 1 16 16 V1082 a16 16 0 0 1 -16 16 H44 a16 16 0 0 1 -16 -16 V596 a16 16 0 0 1 16 -16 Z" fill="#161b22" stroke="#6b7785" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M456 580 L956 580 a16 16 0 0 1 16 16 V1082 a16 16 0 0 1 -16 16 H456 a16 16 0 0 1 -16 -16 V596 a16 16 0 0 1 16 -16 Z" fill="#161b22" stroke="#6b7785" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M350.32 138.0 V74 a20 20 0 0 0 -20 -20 H40" fill="none" stroke="#30363d" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M350.32 138.0 V74 a20 20 0 0 0 -20 -20 H40" fill="none" stroke="#484f58" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="325.32" y="78" width="50" height="48" rx="9" fill="#30363d" stroke="#6b7785" stroke-width="2"/><rect x="333.32" y="122" width="34" height="12" rx="3" fill="#8c98a4"/>
+<path d="M477.328 502.4 V594" fill="none" stroke="#6b7785" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M477.328 502.4 V594" fill="none" stroke="#05070a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M496.528 502.4 V594" fill="none" stroke="#8f1f25" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M496.528 502.4 V594" fill="none" stroke="#d1343b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M515.728 502.4 V594" fill="none" stroke="#1b5fc1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M515.728 502.4 V594" fill="none" stroke="#2f81f7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M534.928 502.4 V594" fill="none" stroke="#9e7a1f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M534.928 502.4 V594" fill="none" stroke="#e3b341" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M606.256 502.4 V594" fill="none" stroke="#6b7785" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M606.256 502.4 V594" fill="none" stroke="#05070a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M625.456 502.4 V594" fill="none" stroke="#8f1f25" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M625.456 502.4 V594" fill="none" stroke="#d1343b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644.656 502.4 V594" fill="none" stroke="#1b5fc1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M644.656 502.4 V594" fill="none" stroke="#2f81f7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M663.856 502.4 V594" fill="none" stroke="#9e7a1f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M663.856 502.4 V594" fill="none" stroke="#e3b341" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M683.056 502.4 V594" fill="none" stroke="#25783a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M683.056 502.4 V594" fill="none" stroke="#3fb950" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="board">
+<path d="M298 128 L490.96 128 Q500.56 128 500.56 137.6 L500.56 178.88 Q500.56 188.48 510.16 188.48 L715.6 188.48 Q725.2 188.48 725.2 198.08 L725.2 488 Q725.2 512 701.2 512 L298 512 Q274 512 274 488 L274 152 Q274 128 298 128 Z" fill="#1c2733" stroke="#6b7785" stroke-width="2.5"/>
+<rect x="539.92" y="130.88" width="172.8" height="192" rx="3" fill="#2d3743" stroke="#6b7785" stroke-width="1.5"/><rect x="551.44" y="193.28" width="149.76" height="119.04" rx="4" fill="#8c98a4"/><text x="626.32" y="261.44" font-size="21" fill="#1c2733" font-weight="700" text-anchor="middle">ESP32</text>
+<path d="M557.2 176 L557.2 143.36 L576.4 143.36 L576.4 166.4 L595.6 166.4 L595.6 143.36 L614.8 143.36 L614.8 166.4 L634 166.4 L634 143.36 L653.2 143.36 L653.2 166.4 L672.4 166.4 L672.4 143.36 L694.48 143.36" fill="none" stroke="#9aa4af" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="307.12" y="124.16" width="86.4" height="71.04" rx="6" fill="#8c98a4" stroke="#c3cad2" stroke-width="1.5"/>
+<circle cx="304.72" cy="369.92" r="10.56" fill="#0d1117" stroke="#6b7785" stroke-width="2"/>
+<circle cx="694.48" cy="369.92" r="10.56" fill="#0d1117" stroke="#6b7785" stroke-width="2"/>
+<path d="M327.76 369.92 H671.44" fill="none" stroke="#e6edf3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 8"/>
+<rect x="383.92" y="333.44" width="36.48" height="72.96" rx="1" fill="#8c98a4"/><rect x="382.96" y="347.84" width="38.4" height="44.16" rx="3" fill="#0d1117" stroke="#6b7785" stroke-width="1.5"/>
+<rect x="578.8" y="333.44" width="36.48" height="72.96" rx="1" fill="#8c98a4"/><rect x="577.84" y="347.84" width="38.4" height="44.16" rx="3" fill="#0d1117" stroke="#6b7785" stroke-width="1.5"/>
+<rect x="481.36" y="333.44" width="36.48" height="72.96" rx="1" fill="#8c98a4"/><rect x="480.4" y="347.84" width="38.4" height="44.16" rx="3" fill="#0d1117" stroke="#6b7785" stroke-width="1.5"/>
+<rect x="294.64" y="298.88" width="37.44" height="28.8" rx="4" fill="#6b7785"/><circle cx="313.36" cy="313.28" r="9" fill="#0d1117"/>
+<rect x="485.2" y="257.12" width="28.8" height="37.44" rx="4" fill="#6b7785"/><circle cx="499.6" cy="275.84" r="9" fill="#0d1117"/>
+<circle cx="499.6" cy="238.88" r="13" fill="#ffffff" opacity="0.18"/><circle cx="499.6" cy="238.88" r="7" fill="#ffffff"/>
+<rect x="458.608" y="440.96" width="95.04" height="71.04" rx="4" fill="#d7d3c4" stroke="#8c98a4" stroke-width="1.5"/>
+<rect x="587.536" y="440.96" width="114.24" height="71.04" rx="4" fill="#d7d3c4" stroke="#8c98a4" stroke-width="1.5"/>
+<rect x="305.296" y="427.52" width="8.64" height="92.16" rx="1" fill="#d9a441"/>
+<rect x="329.68" y="427.52" width="8.64" height="92.16" rx="1" fill="#d9a441"/>
+<rect x="354.064" y="427.52" width="8.64" height="92.16" rx="1" fill="#d9a441"/>
+<rect x="378.448" y="427.52" width="8.64" height="92.16" rx="1" fill="#d9a441"/>
+<rect x="402.832" y="427.52" width="8.64" height="92.16" rx="1" fill="#d9a441"/>
+<rect x="297.424" y="478.88" width="121.92" height="24" rx="2" fill="#0d1117" stroke="#6b7785" stroke-width="1.5"/>
+<text x="358.384" y="419.84" font-size="18" fill="#e6edf3" font-weight="700" text-anchor="middle">CASE</text><text x="580.24" y="431.36" font-size="18" fill="#e6edf3" font-weight="700" text-anchor="middle">MOTHERBOARD</text>
+</g>
+<text x="40" y="34" font-size="19" fill="#e6edf3" font-weight="600">USB-C cable, to a USB port that stays on while the PC is off, or to a phone charger</text>
+<text x="766" y="150" font-size="20" fill="#e6edf3" font-weight="600">Antenna</text>
+<text x="766" y="175" font-size="17" fill="#9aa4af">Keep metal away</text>
+<text x="766" y="198" font-size="17" fill="#9aa4af">from this end.</text>
+<path d="M758 144 L702.16 152.96" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="702.16" cy="152.96" r="4" fill="#c3cad2"/>
+<text x="234" y="218" font-size="20" fill="#e6edf3" font-weight="600" text-anchor="end">SETUP and light</text>
+<text x="234" y="243" font-size="17" fill="#9aa4af" text-anchor="end">Hold SETUP to change</text>
+<text x="234" y="266" font-size="17" fill="#9aa4af" text-anchor="end">Wi-Fi. The light shows</text>
+<text x="234" y="289" font-size="17" fill="#9aa4af" text-anchor="end">what the ESP32 is doing.</text>
+<path d="M242 212 L489.04 271.04" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="489.04" cy="271.04" r="4" fill="#c3cad2"/>
+<text x="234" y="322" font-size="20" fill="#e6edf3" font-weight="600" text-anchor="end">RESTART</text>
+<text x="234" y="347" font-size="17" fill="#9aa4af" text-anchor="end">Restarts the ESP32,</text>
+<text x="234" y="370" font-size="17" fill="#9aa4af" text-anchor="end">not the PC.</text>
+<path d="M242 316 L308.56 313.28" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="308.56" cy="313.28" r="4" fill="#c3cad2"/>
+<text x="234" y="420" font-size="20" fill="#e6edf3" font-weight="600" text-anchor="end">Only light crosses</text>
+<text x="234" y="445" font-size="17" fill="#9aa4af" text-anchor="end">The ESP32 side and the</text>
+<text x="234" y="468" font-size="17" fill="#9aa4af" text-anchor="end">PC side never touch.</text>
+<path d="M242 414 L341.2 369.92" fill="none" stroke="#6b7785" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="341.2" cy="369.92" r="4" fill="#c3cad2"/>
+<text x="48" y="620" font-size="24" fill="#e6edf3" font-weight="700">CASE</text><text x="48" y="648" font-size="17.5" fill="#9aa4af">The PC case's plugs go here.</text><text x="48" y="671" font-size="17.5" fill="#9aa4af">Looking at the pins, parts side up:</text>
+<rect x="121" y="734" width="133" height="60" rx="9" fill="#2d3743" stroke="#8c98a4" stroke-width="2"/>
+<text x="187.5" y="722" font-size="18" fill="#e6edf3" font-weight="700" text-anchor="middle">RESET SW</text>
+<rect x="267" y="734" width="133" height="60" rx="9" fill="#2d3743" stroke="#8c98a4" stroke-width="2"/>
+<text x="333.5" y="722" font-size="18" fill="#e6edf3" font-weight="700" text-anchor="middle">HDD LED</text>
+<rect x="121" y="808" width="133" height="60" rx="9" fill="#2d3743" stroke="#8c98a4" stroke-width="2"/>
+<text x="187.5" y="892" font-size="18" fill="#e6edf3" font-weight="700" text-anchor="middle">POWER SW</text>
+<rect x="267" y="808" width="133" height="60" rx="9" fill="#2d3743" stroke="#8c98a4" stroke-width="2"/>
+<text x="333.5" y="892" font-size="18" fill="#e6edf3" font-weight="700" text-anchor="middle">POWER LED</text>
+<rect x="59" y="745" width="38" height="38" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="67" y="753" width="22" height="22" rx="3" fill="#d9a441"/>
+<rect x="59" y="819" width="38" height="38" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/>
+<rect x="132" y="745" width="38" height="38" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="140" y="753" width="22" height="22" rx="3" fill="#d9a441"/>
+<rect x="132" y="819" width="38" height="38" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="140" y="827" width="22" height="22" rx="3" fill="#d9a441"/>
+<rect x="205" y="745" width="38" height="38" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="213" y="753" width="22" height="22" rx="3" fill="#d9a441"/>
+<rect x="205" y="819" width="38" height="38" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="213" y="827" width="22" height="22" rx="3" fill="#d9a441"/>
+<rect x="278" y="745" width="38" height="38" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="286" y="753" width="22" height="22" rx="3" fill="#d9a441"/>
+<rect x="278" y="819" width="38" height="38" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="286" y="827" width="22" height="22" rx="3" fill="#d9a441"/>
+<rect x="351" y="745" width="38" height="38" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="359" y="753" width="22" height="22" rx="3" fill="#d9a441"/>
+<rect x="351" y="819" width="38" height="38" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="359" y="827" width="22" height="22" rx="3" fill="#d9a441"/>
+<path d="M67 827 l22 22 m0 -22 l-22 22" fill="none" stroke="#f85149" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="78" y="892" font-size="18" fill="#ff7b72" font-weight="700" text-anchor="middle">cut off</text>
+<text x="297" y="771.5" font-size="22" fill="#0d1117" font-weight="800" text-anchor="middle">−</text>
+<text x="370" y="771.5" font-size="22" fill="#0d1117" font-weight="800" text-anchor="middle">+</text>
+<text x="297" y="845.5" font-size="22" fill="#0d1117" font-weight="800" text-anchor="middle">−</text>
+<text x="370" y="845.5" font-size="22" fill="#0d1117" font-weight="800" text-anchor="middle">+</text>
+<text x="48" y="946" font-size="17.5" fill="#9aa4af">One combined plug has a blocked hole in</text>
+<text x="48" y="971" font-size="17.5" fill="#9aa4af">that corner, so cut that pin off first.</text>
+<text x="48" y="996" font-size="17.5" fill="#9aa4af">Separate plugs go on one by one. The</text>
+<text x="48" y="1021" font-size="17.5" fill="#9aa4af">buttons work either way round, the</text>
+<text x="48" y="1046" font-size="17.5" fill="#9aa4af">lights don't.</text>
+<rect x="460.328" y="586" width="91.6" height="30" rx="6" fill="#d7d3c4" stroke="#8c98a4" stroke-width="2"/><text x="506.128" y="607" font-size="16" fill="#1c2733" font-weight="700" text-anchor="middle">4 wires</text>
+<rect x="589.256" y="586" width="110.8" height="30" rx="6" fill="#d7d3c4" stroke="#8c98a4" stroke-width="2"/><text x="644.656" y="607" font-size="16" fill="#1c2733" font-weight="700" text-anchor="middle">5 wires</text>
+<text x="464" y="658" font-size="24" fill="#e6edf3" font-weight="700">F_PANEL on the motherboard</text><text x="464" y="685" font-size="17.5" fill="#9aa4af">4 wires in the row with the gap, 5 in the other row</text>
+<rect x="476" y="765" width="460" height="144" rx="9" fill="#0d1117" stroke="#46525f" stroke-width="2.5"/>
+<path d="M512 792 V748" fill="none" stroke="#9e7a1f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M512 792 V748" fill="none" stroke="#e3b341" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="493" y="781" width="38" height="38" rx="6" fill="#05070a" stroke="#9e7a1f" stroke-width="2"/><rect x="501" y="789" width="22" height="22" rx="3" fill="#e3b341"/>
+<rect x="467" y="700" width="90" height="56" rx="8" fill="#0d1117" stroke="#9e7a1f" stroke-width="2.5"/><text x="512" y="723" font-size="15.5" fill="#e6edf3" font-weight="700" text-anchor="middle">PWR_LED+</text><circle cx="482.488" cy="741" r="6" fill="#e3b341" stroke="#9e7a1f" stroke-width="1.5"/><text x="519" y="746.5" font-size="16" fill="#e6edf3" font-weight="500" text-anchor="middle">yellow</text>
+<path d="M609 792 V748" fill="none" stroke="#1b5fc1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M609 792 V748" fill="none" stroke="#2f81f7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="590" y="781" width="38" height="38" rx="6" fill="#05070a" stroke="#1b5fc1" stroke-width="2"/><rect x="598" y="789" width="22" height="22" rx="3" fill="#2f81f7"/>
+<rect x="564" y="700" width="90" height="56" rx="8" fill="#0d1117" stroke="#1b5fc1" stroke-width="2.5"/><text x="609" y="723" font-size="15.5" fill="#e6edf3" font-weight="700" text-anchor="middle">PWR_LED-</text><circle cx="587.527" cy="741" r="6" fill="#2f81f7" stroke="#1b5fc1" stroke-width="1.5"/><text x="616" y="746.5" font-size="16" fill="#e6edf3" font-weight="500" text-anchor="middle">blue</text>
+<path d="M706 792 V748" fill="none" stroke="#8f1f25" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M706 792 V748" fill="none" stroke="#d1343b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="687" y="781" width="38" height="38" rx="6" fill="#05070a" stroke="#8f1f25" stroke-width="2"/><rect x="695" y="789" width="22" height="22" rx="3" fill="#d1343b"/>
+<rect x="661" y="700" width="90" height="56" rx="8" fill="#0d1117" stroke="#8f1f25" stroke-width="2.5"/><text x="706" y="723" font-size="15.5" fill="#e6edf3" font-weight="700" text-anchor="middle">PWR_BTN</text><circle cx="688.414" cy="741" r="6" fill="#d1343b" stroke="#8f1f25" stroke-width="1.5"/><text x="713" y="746.5" font-size="16" fill="#e6edf3" font-weight="500" text-anchor="middle">red</text>
+<path d="M803 792 V748" fill="none" stroke="#6b7785" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M803 792 V748" fill="none" stroke="#05070a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="784" y="781" width="38" height="38" rx="6" fill="#05070a" stroke="#6b7785" stroke-width="2"/><rect x="792" y="789" width="22" height="22" rx="3" fill="#05070a" stroke="#6b7785" stroke-width="2"/>
+<rect x="758" y="700" width="90" height="56" rx="8" fill="#0d1117" stroke="#6b7785" stroke-width="2.5"/><text x="803" y="723" font-size="15.5" fill="#e6edf3" font-weight="700" text-anchor="middle">GND</text><circle cx="777.406" cy="741" r="6" fill="#05070a" stroke="#6b7785" stroke-width="1.5"/><text x="810" y="746.5" font-size="16" fill="#e6edf3" font-weight="500" text-anchor="middle">black</text>
+<path d="M512 882 V918" fill="none" stroke="#9e7a1f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M512 882 V918" fill="none" stroke="#e3b341" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="493" y="855" width="38" height="38" rx="6" fill="#05070a" stroke="#9e7a1f" stroke-width="2"/><rect x="501" y="863" width="22" height="22" rx="3" fill="#e3b341"/>
+<rect x="467" y="914" width="90" height="56" rx="8" fill="#0d1117" stroke="#9e7a1f" stroke-width="2.5"/><text x="512" y="937" font-size="15.5" fill="#e6edf3" font-weight="700" text-anchor="middle">HDD_LED+</text><circle cx="482.488" cy="955" r="6" fill="#e3b341" stroke="#9e7a1f" stroke-width="1.5"/><text x="519" y="960.5" font-size="16" fill="#e6edf3" font-weight="500" text-anchor="middle">yellow</text>
+<path d="M609 882 V918" fill="none" stroke="#1b5fc1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M609 882 V918" fill="none" stroke="#2f81f7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="590" y="855" width="38" height="38" rx="6" fill="#05070a" stroke="#1b5fc1" stroke-width="2"/><rect x="598" y="863" width="22" height="22" rx="3" fill="#2f81f7"/>
+<rect x="564" y="914" width="90" height="56" rx="8" fill="#0d1117" stroke="#1b5fc1" stroke-width="2.5"/><text x="609" y="937" font-size="15.5" fill="#e6edf3" font-weight="700" text-anchor="middle">HDD_LED-</text><circle cx="587.527" cy="955" r="6" fill="#2f81f7" stroke="#1b5fc1" stroke-width="1.5"/><text x="616" y="960.5" font-size="16" fill="#e6edf3" font-weight="500" text-anchor="middle">blue</text>
+<path d="M706 882 V918" fill="none" stroke="#6b7785" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M706 882 V918" fill="none" stroke="#05070a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="687" y="855" width="38" height="38" rx="6" fill="#05070a" stroke="#6b7785" stroke-width="2"/><rect x="695" y="863" width="22" height="22" rx="3" fill="#05070a" stroke="#6b7785" stroke-width="2"/>
+<rect x="661" y="914" width="90" height="56" rx="8" fill="#0d1117" stroke="#6b7785" stroke-width="2.5"/><text x="706" y="937" font-size="15.5" fill="#e6edf3" font-weight="700" text-anchor="middle">GND</text><circle cx="680.406" cy="955" r="6" fill="#05070a" stroke="#6b7785" stroke-width="1.5"/><text x="713" y="960.5" font-size="16" fill="#e6edf3" font-weight="500" text-anchor="middle">black</text>
+<path d="M803 882 V918" fill="none" stroke="#8f1f25" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M803 882 V918" fill="none" stroke="#d1343b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="784" y="855" width="38" height="38" rx="6" fill="#05070a" stroke="#8f1f25" stroke-width="2"/><rect x="792" y="863" width="22" height="22" rx="3" fill="#d1343b"/>
+<rect x="758" y="914" width="90" height="56" rx="8" fill="#0d1117" stroke="#8f1f25" stroke-width="2.5"/><text x="803" y="937" font-size="15.5" fill="#e6edf3" font-weight="700" text-anchor="middle">RESET</text><circle cx="785.414" cy="955" r="6" fill="#d1343b" stroke="#8f1f25" stroke-width="1.5"/><text x="810" y="960.5" font-size="16" fill="#e6edf3" font-weight="500" text-anchor="middle">red</text>
+<path d="M900 882 V918" fill="none" stroke="#25783a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M900 882 V918" fill="none" stroke="#3fb950" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="881" y="855" width="38" height="38" rx="6" fill="#05070a" stroke="#25783a" stroke-width="2"/><rect x="889" y="863" width="22" height="22" rx="3" fill="#3fb950"/>
+<rect x="855" y="914" width="90" height="56" rx="8" fill="#0d1117" stroke="#25783a" stroke-width="2.5"/><text x="900" y="937" font-size="15.5" fill="#e6edf3" font-weight="700" text-anchor="middle">NC</text><circle cx="872.891" cy="955" r="6" fill="#3fb950" stroke="#25783a" stroke-width="1.5"/><text x="907" y="960.5" font-size="16" fill="#e6edf3" font-weight="500" text-anchor="middle">green</text>
+<rect x="876" y="781" width="48" height="38" rx="6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 5"/><text x="900" y="806" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="middle">gap</text>
+<text x="464" y="1012" font-size="17.5" fill="#9aa4af">These are the colours of the ready-made cables. If yours</text>
+<text x="464" y="1037" font-size="17.5" fill="#9aa4af">differ, go by the names printed on the back of the board,</text>
+<text x="464" y="1062" font-size="17.5" fill="#9aa4af">next to each pin.</text>
+</svg>
