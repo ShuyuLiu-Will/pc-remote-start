@@ -1,148 +1,94 @@
-# PC Remote Start
+<p align="center">
+  <img src="docs/images/banner.png" alt="PC Remote Start" width="100%">
+</p>
 
-Start or shut down your desktop PC from Apple Home, like the remote start on a car.
+<p align="center">
+  <b>Start or shut down your desktop PC from Apple Home, like the remote start on a car.</b>
+</p>
 
-An ESP32 shows up in Apple Home as a switch called "Desktop". Turning it on or off presses the PC's power button, and the switch always shows whether the PC is really on, even when someone uses the button on the case.
+<p align="center">
+  <a href="docs/build-guide.md">Build guide</a> &nbsp;•&nbsp;
+  <a href="#what-you-need">Parts</a> &nbsp;•&nbsp;
+  <a href="#the-circuit">Schematic</a> &nbsp;•&nbsp;
+  <a href="firmware/pc-remote-start/pc-remote-start.ino">Firmware</a> &nbsp;•&nbsp;
+  <a href="docs/build-guide.md#if-something-is-wrong">Troubleshooting</a>
+</p>
 
-Hardware: Jaycar XC3800 (ESP32-WROOM-32) and an ASUS ROG Crosshair X870E Dark Hero running Ubuntu. Other motherboards with a power button header and a power light header should work too, but their pins are in different places, so check the manual.
+![A tap in Apple Home reaches the ESP32 over Wi-Fi. The finger presses the PC's power button, and the eye watches the power light and reports the real state back.](docs/images/overview.png)
 
-**Status, 25 December 2026:** the wiring is in place, and Apple Home shows correctly that the PC is on. The firmware also passes tests against a simulated PC. Turning the real PC off and on from Apple Home hasn't been tested yet.
+A small ESP32 board sits inside the PC and shows up in Apple Home as a switch called "Desktop". Tap the switch and it presses the power button for you. It also watches the power light, so the switch shows whether the PC is really on, even when someone uses the button on the case.
 
-## Shopping list
+- **Made to work away from home** through an Apple TV or HomePod, with no extra app or account.
+- **The button on the case still works** as before.
+- **The pins never touch.** The finger and the eye are optocouplers, small chips that pass a signal across as light. The ESP32's pins never connect to the motherboard's pins. Only the USB cable joins the two grounds.
+- **No soldering.** Everything plugs into a breadboard.
 
-| Part | Jaycar number | Buy |
+> [!NOTE]
+> **Status, 25 December 2026:** it's built and wired up, and Apple Home correctly shows that the PC is on. Two things haven't been tested yet: turning the real PC off and on from Apple Home, and using the switch away from home.
+
+## What you need
+
+- **A desktop PC** with pins for the power button and the power light on its motherboard. It has to shut down when you press the power button. I use an ASUS ROG Crosshair X870E Dark Hero with Ubuntu, and nothing else has been tried yet.
+- **Power while the PC is off.** This can be a USB port that stays on after shutdown, which is often a BIOS setting, or a phone charger.
+- **An iPhone, iPad or Mac** with the Home app, and 2.4 GHz Wi-Fi.
+- **An Apple TV or HomePod** as a home hub, to use the switch away from home.
+- **These parts.** At Jaycar in December 2026, the ESP32 cost A$52, the jumper leads about A$19, and everything else about A$18 together.
+
+| Part | How many | Jaycar number |
 |---|---|---|
-| 4N25 optocoupler | ZD1928 | 3, one is a spare |
-| 100 ohm resistors, pack of 8 | RR0548 | 1 pack |
-| 470 ohm resistors, pack of 8 | RR0564 | 1 pack |
-| 220 ohm resistors, pack of 8 | RR0556 | 1 pack, as a backup value |
-| 400-point breadboard | PB8820 | 1 |
-| Jumper leads, mixed pack | WC6027 | 1 pack, unless you already have 8 pin-to-pin and 4 pin-to-socket leads |
+| ESP32 board with 38 pins | 1 | XC3800 |
+| Micro-USB cable that carries data, 1 m or longer | 1 | |
+| 4N25 optocoupler | 2, and a spare | ZD1928 |
+| 100 ohm resistor | 1 | RR0548 |
+| 470 ohm resistor | 1 | RR0564 |
+| 220 ohm resistor, as a backup value | 1 | RR0556 |
+| 400-point breadboard | 1 | PB8820 |
+| Jumper leads | 8 pin-to-pin, and 4 pin-to-socket (8 if your case has one combined plug) | WC6027 |
 
-The ESP32 also needs a micro-USB cable that carries data, about 1 m or longer so it reaches a USB port on the back of the PC.
+## Build it
 
-## 1. Check the power
+The **[build guide](docs/build-guide.md)** shows every step with pictures.
 
-This needs no extra parts. In the BIOS (press Delete at startup, then F7 for Advanced Mode), set:
+1. **Check the power.** The ESP32 has to stay on while the PC is off.
+2. **Load the firmware** and connect the ESP32 to your Wi-Fi.
+3. **Add it to Apple Home.**
+4. **Put it together.** Plug the parts into the breadboard, then connect it between the motherboard and the case.
+5. **Test it.**
 
-| Menu | Setting | Value |
-|---|---|---|
-| Advanced > APM Configuration | ErP Ready | Disabled |
-| Advanced > APM Configuration | Max Power Saving | Disabled |
-| Advanced > Onboard Devices Configuration | USB power delivery in Soft Off state (S5) | Enabled |
+<p align="center">
+  <a href="docs/build-guide.md"><img src="docs/images/breadboard.png" alt="Breadboard layout, with the hole for every part and lead" width="500"></a>
+</p>
 
-The manual doesn't explain Max Power Saving, so off is the safe choice. Save with F10.
-
-Plug the ESP32 into a USB port on the back of the PC, shut the PC down, and look at two lights:
-
-1. **The light on the ESP32 should stay on.** If it goes out, try another port. If no port works, use a phone charger instead.
-2. **The power light on the case should go out.** The ESP32 reads this signal to know whether the PC is on. If the light stays on, leave the case's light plugged in where it is, and in step 4 connect LED+ and LED- to the +5V and Ground pins of an ADD GEN2 header instead. The manual says lights on that header only work while the PC is on. Never connect its Data pin.
-
-## 2. Load the firmware
-
-Install [arduino-cli](https://arduino.github.io/arduino-cli/), then the ESP32 boards and the HomeSpan library. This was built with ESP32 3.3.12 and HomeSpan 2.1.8.
-
-```bash
-arduino-cli core install esp32:esp32 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
-arduino-cli lib install HomeSpan
-```
-
-Plug the ESP32 into the computer and run:
-
-```bash
-git clone https://github.com/ShuyuLiu-Will/pc-remote-start.git
-cd pc-remote-start
-arduino-cli compile -u -p /dev/ttyUSB0
-```
-
-If the ESP32 is on a different port, `arduino-cli board list` shows which one.
-
-If it gets stuck on "Connecting...", hold the Boot button on the ESP32 until it carries on.
-
-Then open the ESP32's console:
-
-```bash
-arduino-cli monitor -p /dev/ttyUSB0 -c 115200
-```
-
-Type `W`, press Enter, then give it the Wi-Fi name and password. The ESP32 only uses 2.4 GHz. The password is saved on the ESP32 and not in this folder. Ctrl+C closes the console.
-
-## 3. Add it to Apple Home
-
-1. In the Home app, open More (...) > Home Settings > Home Hubs & Bridges and check that the Apple TV is listed. The switch needs a home hub, and so does controlling it away from home.
-2. Tap + > Add Accessory > More Options and choose Desktop.
-3. Tap Add Anyway when it says the accessory is not certified, then enter HomeSpan's default code, **466-37-726**.
-
-This works before any wiring. Until the wires are in place, the switch goes back to off 10 seconds after it is turned on.
-
-## 4. Put it together
-
-Build the breadboard first, away from the PC and with the USB cable unplugged.
-
-![Breadboard layout](breadboard.svg)
-
-| Part | Where it goes |
-|---|---|
-| ESP32 | Rows a and h, columns 1 to 19, with the USB plug pointing off the end. The 5V pin goes in h1. |
-| Optocoupler 1, the finger | Columns 22 to 24, across the middle gap, with its dot at f24 |
-| Optocoupler 2, the eye | Columns 26 to 28, across the middle gap, with its dot at e26 |
-| 100 ohm resistor | i20 to i24 |
-| 470 ohm resistor | c26 to c30 |
-| Pin-to-pin leads | j10 to j20, j6 to j23, g23 to g28, j9 to j27 |
-
-The optocoupler legs arrive spread apart. Bend them gently until they stand straight, then push them in.
-
-Open this page on your phone first, because the PC will be off. These pins switch the PC on and off, so check every wire before you power it up. You do this at your own risk.
-
-Then shut the PC down, switch off the power supply at the back and unplug it. Press the power button on the case once to use up any power that is left, and touch bare metal on the case to get rid of static. Unplug the case's power button and power light from F_PANEL, and connect both sides to the breadboard:
-
-| F_PANEL pin on the motherboard | Pin-to-socket lead | Pin-to-pin lead to the case's plug |
-|---|---|---|
-| PWR_LED+ | a30 | b30 to the light's + |
-| PWR_LED- | a27 | b27 to the light's - |
-| PWR_BTN beside LED- | a23 | b23 to the button |
-| PWR_BTN beside the gap | a22 | b22 to the button's other side |
-
-![Which F_PANEL pins to use](f_panel.svg)
-
-- F_PANEL is on the bottom edge of the motherboard, between the wide USB header and the coin battery. Pages 18 and 30 of the [motherboard's manual](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_DARK_HERO/E27914_ROG_CROSSHAIR_X870E_DARK_HERO_EM_V2_WEB.pdf) show it. All four pins are on the row that has the gap, which is the row further from the edge of the board.
-- The button works either way round. The light does not, and it may look a little dimmer than before.
-- If the case has one combined plug for F_PANEL, use 4 more pin-to-socket leads to carry the reset button and drive light from the motherboard to that plug.
-- The USB cable leaves the case through an empty expansion slot and plugs into a USB port on the back.
-- Stick the breadboard down so nothing on it touches bare metal, with the ESP32's antenna end near the glass.
-
-This is the same circuit as a diagram:
-
-![Wiring diagram](wiring.svg)
-
-The KiCad schematic, with the reason for each part written next to it, is `kicad/pc-remote-start.kicad_sch`. `kicad/pc-remote-start.pdf` is the same sheet for viewing without KiCad.
-
-## 5. Test it
-
-1. With the PC on, the switch should show on.
-2. Turn the switch off. Ubuntu shows its power-off window and shuts down after 60 seconds.
-3. Turn the switch on. The PC should start.
-4. Press the button on the case. The switch should follow.
-5. Start the PC again and turn the switch off at the login screen, before logging in. This case has not been checked.
+Blue is the power button and orange is the power light in every picture.
 
 ## How it behaves
 
+This is how it's designed to work. Off and on haven't been tested on the real PC yet.
+
 | Action | Result |
 |---|---|
-| Turn on | One short press. If the PC has not started after 10 seconds, the switch goes back to off. |
+| Turn on | One short press. If the PC hasn't started after 10 seconds, the switch goes back to off. |
 | Turn off | One short press. Ubuntu shuts down after 60 seconds, unless someone clicks Cancel. If the PC is still on after 3 minutes, the switch goes back to on. |
-| Turn off while the PC is asleep | The press wakes the PC up. |
-| Shut down or start the PC any other way | The switch follows within a few seconds. |
+| Turn off while the PC is asleep | The press wakes the PC up, and the switch goes back to on after 3 minutes. |
+| Start or shut down the PC any other way | The switch follows within a few seconds. |
 
-Each press lasts 0.3 seconds, far short of the 4 seconds that force the power off. A frozen PC still needs someone to hold the button on the case.
+Two things it can't do:
 
-## If something is wrong
+- **Shut down a locked PC.** Ubuntu ignores the power button while the screen is locked.
+- **Turn off a frozen PC.** Each press lasts 0.3 seconds, far short of the 4 seconds that force the power off. Someone has to hold the button on the case.
 
-| Problem | Try this |
+## The circuit
+
+[![The ESP32 presses the power button through one optocoupler and reads the power light through another](docs/images/circuit.png)](hardware/pc-remote-start.pdf)
+
+The [full schematic (PDF)](hardware/pc-remote-start.pdf) explains why each part is there. To change the circuit, open `hardware/pc-remote-start.kicad_pro` in KiCad 10.
+
+## What's in here
+
+| Folder | What's inside |
 |---|---|
-| The PC does not react | Swap the leads in a22 and a23. This does no harm. |
-| The switch always shows off | If the case's power light is dark too, LED+ and LED- are swapped or on the wrong pins. If the case's light is on, check that optocoupler 2 has its dot at e26. If both are right, change the 470 ohm resistor to 220 ohm. |
-| The switch always shows on | The power light stays lit while the PC is off. See step 1. |
-| The switch goes back to on after 3 minutes | Ubuntu ignored the button. The screen was locked, or someone clicked Cancel. |
-| Home says No Response | The ESP32 has lost power or Wi-Fi. Check its light first. |
-| The wires keep coming loose | Breadboards are only meant for testing. Tape the four motherboard leads into one block, or put them on the Q-connector from the motherboard's box, and tape the cables flat to the breadboard. For a lasting version, solder the same layout onto a board with breadboard-style holes, such as Jaycar HP9572. |
+| [`firmware/pc-remote-start`](firmware/pc-remote-start) | The ESP32's program, made with [HomeSpan](https://github.com/HomeSpan/HomeSpan) |
+| [`hardware`](hardware) | The KiCad schematic and its PDF |
+| [`docs`](docs) | The build guide, and its pictures as SVG files you can edit |
+
+<sub>This project isn't connected with Apple, ASUS or Jaycar.</sub>

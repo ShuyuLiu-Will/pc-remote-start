@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 264" width="1280" height="264" font-family="Inter, Helvetica, Arial, sans-serif">
+<title>PC Remote Start</title>
+<desc>The words PC Remote Start beside a power symbol that sends out radio waves.</desc>
+<rect x="1.5" y="1.5" width="1277" height="261" rx="20" fill="#0d1117" stroke="#30363d" stroke-width="3"/>
+<g id="traces" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.38">
+<path d="M3 58 H62 L104 100 H108.745" stroke="#2f81f7"/><circle cx="115.745" cy="100" r="6" stroke="#2f81f7"/>
+<path d="M1277 58 H1218 L1176 100 H1171.26" stroke="#2f81f7"/><circle cx="1164.26" cy="100" r="6" stroke="#2f81f7"/>
+<path d="M3 98 H40 L82 140 H108.745" stroke="#2f81f7"/><circle cx="115.745" cy="140" r="6" stroke="#2f81f7"/>
+<path d="M1277 98 H1240 L1198 140 H1171.26" stroke="#2f81f7"/><circle cx="1164.26" cy="140" r="6" stroke="#2f81f7"/>
+<path d="M3 206 H52 L80 178 H102.745" stroke="#e8731a"/><circle cx="109.745" cy="178" r="6" stroke="#e8731a"/>
+<path d="M1277 206 H1228 L1200 178 H1177.26" stroke="#e8731a"/><circle cx="1170.26" cy="178" r="6" stroke="#e8731a"/>
+</g>
+<g id="mark" fill="none" stroke-linecap="round">
+<circle cx="208.745" cy="153" r="50" stroke="#2f81f7" stroke-width="34" stroke-opacity="0.13"/>
+<path d="M176.6 114.7 A50 50 0 1 0 240.9 114.7" stroke="#2f81f7" stroke-width="15"/>
+<path d="M208.745 101 V147" stroke="#ffffff" stroke-width="15"/>
+<path d="M187.9 75.4 A30 30 0 0 1 229.6 75.4" stroke="#ffffff" stroke-width="10" stroke-opacity="1"/>
+<path d="M172.6 59.6 A52 52 0 0 1 244.9 59.6" stroke="#ffffff" stroke-width="10" stroke-opacity="0.6"/>
+</g>
+<text x="318.745" y="175" font-family="Inter Display, Inter, Helvetica, Arial, sans-serif" font-size="108" font-weight="800" letter-spacing="-2.2" fill="#ffffff">PC Remote Start</text>
+</svg>

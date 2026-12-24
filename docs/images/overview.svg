@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 580" width="1280" height="580" font-family="Inter, Helvetica, Arial, sans-serif">
+<title>How it works</title>
+<desc>A tap in Apple Home goes over Wi-Fi to an ESP32. One optocoupler, the finger, presses the PC's power button. A second one, the eye, watches the power light and reports the real state back.</desc>
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27406b"/><stop offset="1" stop-color="#51365f"/></linearGradient>
+<linearGradient id="can" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5dbe1"/><stop offset="1" stop-color="#aab4bf"/></linearGradient>
+</defs>
+<rect x="1.5" y="1.5" width="1277" height="577" rx="20" fill="#0d1117" stroke="#30363d" stroke-width="3"/>
+<g id="phone">
+<rect x="62" y="44" width="206" height="398" rx="36" fill="#05070a" stroke="#6b7785" stroke-width="4"/><rect x="73" y="55" width="184" height="376" rx="26" fill="url(#wall)"/><rect x="134" y="66" width="62" height="15" rx="7.5" fill="#05070a"/>
+<rect x="86" y="104" width="74" height="62" rx="16" fill="#ffffff" fill-opacity="0.13"/>
+<rect x="170" y="104" width="74" height="62" rx="16" fill="#ffffff" fill-opacity="0.13"/>
+<rect x="86" y="308" width="74" height="62" rx="16" fill="#ffffff" fill-opacity="0.13"/>
+<rect x="170" y="308" width="74" height="62" rx="16" fill="#ffffff" fill-opacity="0.13"/>
+<rect x="86" y="178" width="158" height="118" rx="22" fill="#ffffff"/>
+<circle cx="114" cy="208" r="19" fill="#2f81f7"/><path d="M108.2 201.5 A9.5 9.5 0 1 0 119.8 201.5 M114 198.4 V207.9" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="101" y="256" font-size="25" fill="#1f2328" font-weight="700">Desktop</text><text x="101" y="282" font-size="23" fill="#57606a" font-weight="500">On</text>
+<circle cx="212" cy="209" r="27" fill="none" stroke="#2f81f7" stroke-width="3" stroke-opacity="0.35"/><circle cx="212" cy="209" r="19" fill="#2f81f7" fill-opacity="0.28"/><circle cx="212" cy="209" r="11" fill="#2f81f7" fill-opacity="0.65"/>
+</g>
+<path d="M300 178 H450" fill="none" stroke="#2f81f7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 20"/><path d="M470 178 l-27 -17 v34 z" fill="#2f81f7" stroke="#2f81f7" stroke-width="4" stroke-linejoin="round"/><path d="M320 312 H470" fill="none" stroke="#e8731a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 20"/><path d="M300 312 l27 -17 v34 z" fill="#e8731a" stroke="#e8731a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M720 178 H806" fill="none" stroke="#1b5fc1" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M720 178 H806" fill="none" stroke="#2f81f7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M910 178 H980" fill="none" stroke="#1b5fc1" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M910 178 H980" fill="none" stroke="#2f81f7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M1000 178 l-27 -17 v34 z" fill="#2f81f7" stroke="#2f81f7" stroke-width="4" stroke-linejoin="round"/>
+<path d="M752 312 H806" fill="none" stroke="#b8540c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M752 312 H806" fill="none" stroke="#e8731a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M732 312 l27 -17 v34 z" fill="#e8731a" stroke="#e8731a" stroke-width="4" stroke-linejoin="round"/><path d="M910 312 H1000" fill="none" stroke="#b8540c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M910 312 H1000" fill="none" stroke="#e8731a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="esp32">
+<rect x="494" y="140" width="232" height="210" rx="14" fill="#1c2733" stroke="#6b7785" stroke-width="3.5"/>
+<rect x="515" y="147.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="515" y="331.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="537.5" y="147.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="537.5" y="331.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="560" y="147.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="560" y="331.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="582.5" y="147.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="582.5" y="331.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="605" y="147.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="605" y="331.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="627.5" y="147.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="627.5" y="331.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="650" y="147.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="650" y="331.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="672.5" y="147.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="672.5" y="331.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="695" y="147.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<rect x="695" y="331.5" width="11" height="11" rx="2" fill="#c8a45a"/>
+<path d="M512 187 h22 v19.4 h-15 v19.4 h15 v19.4 h-15 v19.4 h15 v19.4 h-15 v19.4 h15" fill="none" stroke="#c8a45a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="548" y="178" width="130" height="134" rx="7" fill="url(#can)" stroke="#8c959f" stroke-width="2.5"/><text x="613" y="257" font-size="34" fill="#1c2733" font-weight="800" text-anchor="middle">ESP32</text>
+<rect x="701" y="217" width="38" height="56" rx="6" fill="#c9d1d9" stroke="#8c959f" stroke-width="2.5"/></g>
+<g id="finger"><rect x="806" y="144" width="104" height="68" rx="9" fill="#22272e" stroke="#6b7785" stroke-width="3"/><circle cx="830" cy="178" r="9.5" fill="#2f81f7"/><rect x="878" y="163" width="16" height="30" rx="3" fill="#aab4bf"/><path d="M847 172 L871 166" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M847 178 L871 178" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M847 184 L871 190" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g id="eye"><rect x="806" y="278" width="104" height="68" rx="9" fill="#22272e" stroke="#6b7785" stroke-width="3"/><circle cx="886" cy="312" r="9.5" fill="#e8731a"/><rect x="822" y="297" width="16" height="30" rx="3" fill="#aab4bf"/><path d="M869 306 L845 300" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M869 312 L845 312" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M869 318 L845 324" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="pc">
+<rect x="1026" y="440" width="36" height="14" rx="4" fill="#46525f"/><rect x="1160" y="440" width="36" height="14" rx="4" fill="#46525f"/>
+<rect x="1004" y="44" width="214" height="398" rx="18" fill="#1c2733" stroke="#6b7785" stroke-width="4"/><rect x="1080" y="58" width="124" height="370" rx="10" fill="#0a0e13" stroke="#3a4552" stroke-width="2.5"/>
+<circle cx="1142" cy="122" r="50" fill="none" stroke="#58a6ff" stroke-width="16" stroke-opacity="0.16"/><circle cx="1142" cy="122" r="50" fill="#121a23" stroke="#79c0ff" stroke-width="5"/>
+<path d="M1156.0 122.0 L1185.0 122.0 A43 43 0 0 1 1178.7 144.5 Z" fill="#33414f"/>
+<path d="M1150.7 132.9 L1168.8 155.6 A43 43 0 0 1 1147.3 164.7 Z" fill="#33414f"/>
+<path d="M1138.9 135.6 L1132.4 163.9 A43 43 0 0 1 1111.9 152.7 Z" fill="#33414f"/>
+<path d="M1129.4 128.1 L1103.3 140.7 A43 43 0 0 1 1099.2 117.7 Z" fill="#33414f"/>
+<path d="M1129.4 115.9 L1103.3 103.3 A43 43 0 0 1 1118.7 85.8 Z" fill="#33414f"/>
+<path d="M1138.9 108.4 L1132.4 80.1 A43 43 0 0 1 1155.8 81.3 Z" fill="#33414f"/>
+<path d="M1150.7 111.1 L1168.8 88.4 A43 43 0 0 1 1182.4 107.4 Z" fill="#33414f"/>
+<circle cx="1142" cy="122" r="15" fill="#4a5a6a"/>
+<circle cx="1142" cy="243" r="50" fill="none" stroke="#58a6ff" stroke-width="16" stroke-opacity="0.16"/><circle cx="1142" cy="243" r="50" fill="#121a23" stroke="#79c0ff" stroke-width="5"/>
+<path d="M1155.4 247.1 L1183.1 255.7 A43 43 0 0 1 1170.4 275.3 Z" fill="#33414f"/>
+<path d="M1147.1 256.0 L1157.7 283.0 A43 43 0 0 1 1134.4 285.3 Z" fill="#33414f"/>
+<path d="M1135.0 255.1 L1120.5 280.2 A43 43 0 0 1 1104.2 263.5 Z" fill="#33414f"/>
+<path d="M1128.2 245.1 L1099.5 249.4 A43 43 0 0 1 1102.4 226.2 Z" fill="#33414f"/>
+<path d="M1131.7 233.5 L1110.5 213.7 A43 43 0 0 1 1130.4 201.6 Z" fill="#33414f"/>
+<path d="M1143.1 229.0 L1145.2 200.1 A43 43 0 0 1 1167.2 208.1 Z" fill="#33414f"/>
+<path d="M1153.6 235.1 L1177.5 218.8 A43 43 0 0 1 1185.0 241.0 Z" fill="#33414f"/>
+<circle cx="1142" cy="243" r="15" fill="#4a5a6a"/>
+<circle cx="1142" cy="364" r="50" fill="none" stroke="#58a6ff" stroke-width="16" stroke-opacity="0.16"/><circle cx="1142" cy="364" r="50" fill="#121a23" stroke="#79c0ff" stroke-width="5"/>
+<path d="M1153.6 371.9 L1177.5 388.3 A43 43 0 0 1 1159.6 403.2 Z" fill="#33414f"/>
+<path d="M1143.0 378.0 L1145.1 406.9 A43 43 0 0 1 1122.3 402.2 Z" fill="#33414f"/>
+<path d="M1131.7 373.5 L1110.4 393.2 A43 43 0 0 1 1099.8 372.4 Z" fill="#33414f"/>
+<path d="M1128.2 361.9 L1099.5 357.5 A43 43 0 0 1 1109.1 336.3 Z" fill="#33414f"/>
+<path d="M1135.0 351.9 L1120.6 326.7 A43 43 0 0 1 1143.2 321.0 Z" fill="#33414f"/>
+<path d="M1147.1 351.0 L1157.8 324.0 A43 43 0 0 1 1176.4 338.1 Z" fill="#33414f"/>
+<path d="M1155.4 359.9 L1183.1 351.4 A43 43 0 0 1 1183.6 374.7 Z" fill="#33414f"/>
+<circle cx="1142" cy="364" r="15" fill="#4a5a6a"/>
+<circle cx="1043" cy="178" r="38" fill="#2f81f7" fill-opacity="0.22"/><circle cx="1043" cy="178" r="27" fill="#0a0e13" stroke="#2f81f7" stroke-width="4"/><path d="M1035.9 170.4 A11.5 11.5 0 1 0 1050.1 170.4 M1043 166.6 V178.1" fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1043" cy="312" r="27" fill="#e8731a" fill-opacity="0.22"/><circle cx="1043" cy="312" r="17" fill="#e8731a" fill-opacity="0.35"/><circle cx="1043" cy="312" r="10" fill="#ffb27a"/>
+</g>
+<text x="385" y="144" font-size="32" fill="#e6edf3" font-weight="600" text-anchor="middle">on / off</text><text x="385" y="368" font-size="32" fill="#e6edf3" font-weight="600" text-anchor="middle">real state</text>
+<text x="858" y="96" font-size="34" fill="#e6edf3" font-weight="700" text-anchor="middle">finger</text><text x="858" y="130" font-size="29.5" fill="#9aa4af" text-anchor="middle">presses the button</text>
+<text x="858" y="379" font-size="34" fill="#e6edf3" font-weight="700" text-anchor="middle">eye</text><text x="858" y="413" font-size="29.5" fill="#9aa4af" text-anchor="middle">watches the light</text>
+<text x="165" y="508" font-size="40" fill="#e6edf3" font-weight="700" text-anchor="middle">Apple Home</text><text x="165" y="547" font-size="28" fill="#9aa4af" text-anchor="middle">on your phone</text>
+<text x="610" y="508" font-size="40" fill="#e6edf3" font-weight="700" text-anchor="middle">ESP32</text><text x="610" y="547" font-size="28" fill="#9aa4af" text-anchor="middle">hidden in the PC case</text>
+<text x="1111" y="508" font-size="40" fill="#e6edf3" font-weight="700" text-anchor="middle">Your PC</text><text x="1111" y="547" font-size="28" fill="#9aa4af" text-anchor="middle">button still works</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 700" width="664" height="700" font-family="Inter, Helvetica, Arial, sans-serif">
+<title>Which F_PANEL pins to use</title>
+<desc>The F_PANEL header on the bottom edge of the motherboard. In the row with the gap, from the left: PWR_LED+ to breadboard hole a30, PWR_LED- to a27, PWR_BTN to a23, PWR_BTN to a22, then the gap.</desc>
+<rect x="1.5" y="1.5" width="661" height="697" rx="20" fill="#0d1117" stroke="#30363d" stroke-width="3"/>
+<g id="motherboard">
+<rect x="40" y="40" width="206" height="256" rx="8" fill="#1c2733" stroke="#46525f" stroke-width="2.5"/>
+<rect x="35.88" y="46.4" width="22.66" height="15.36" rx="2" fill="#46525f"/>
+<rect x="35.88" y="68.16" width="22.66" height="7.68" rx="2" fill="#46525f"/>
+<rect x="35.88" y="82.24" width="22.66" height="7.68" rx="2" fill="#46525f"/>
+<rect x="35.88" y="95.04" width="22.66" height="12.8" rx="2" fill="#46525f"/>
+<rect x="35.88" y="112.96" width="22.66" height="12.8" rx="2" fill="#46525f"/>
+<rect x="35.88" y="133.44" width="22.66" height="10.24" rx="2" fill="#46525f"/>
+<rect x="35.88" y="155.2" width="22.66" height="11.52" rx="2" fill="#46525f"/>
+<rect x="126.52" y="84.8" width="48.41" height="60.16" rx="4" fill="#2d3743" stroke="#6b7785" stroke-width="1.5"/><rect x="136.82" y="96.32" width="27.81" height="37.12" rx="3" fill="#8c98a4"/>
+<rect x="192.852" y="54.08" width="5.15" height="120.32" rx="2" fill="#46525f"/>
+<rect x="201.092" y="54.08" width="5.15" height="120.32" rx="2" fill="#46525f"/>
+<rect x="210.156" y="54.08" width="5.15" height="120.32" rx="2" fill="#46525f"/>
+<rect x="218.396" y="54.08" width="5.15" height="120.32" rx="2" fill="#46525f"/>
+<rect x="236.112" y="96.32" width="8.24" height="48.64" rx="2" fill="#46525f"/>
+<rect x="75.02" y="207.68" width="90.64" height="8.192" rx="2" fill="#46525f"/>
+<rect x="75.02" y="276.8" width="90.64" height="8.192" rx="2" fill="#46525f"/>
+<circle cx="229.932" cy="280.64" r="8" fill="#8c98a4" stroke="#c3cad2" stroke-width="1.5"/>
+<rect x="146.09" y="287.296" width="11.33" height="6.656" rx="1.5" fill="#6b7785"/>
+<rect x="159.48" y="287.296" width="11.33" height="6.656" rx="1.5" fill="#6b7785"/>
+<rect x="172.87" y="287.296" width="11.33" height="6.656" rx="1.5" fill="#6b7785"/>
+<rect x="186.672" y="287.296" width="16.48" height="6.656" rx="1.5" fill="#6b7785"/>
+<rect x="206.304" y="286.624" width="11" height="8" rx="1.5" fill="#ffffff"/>
+</g>
+<text x="150.725" y="118.88" font-size="11.5" fill="#1c2733" font-weight="700" text-anchor="middle">CPU</text>
+<text x="290" y="76" font-size="27" fill="#e6edf3" font-weight="700">Find F_PANEL</text>
+<text x="290" y="112" font-size="19" fill="#9aa4af">It's on the bottom edge of the</text>
+<text x="290" y="139" font-size="19" fill="#9aa4af">motherboard, between the wide</text>
+<text x="290" y="166" font-size="19" fill="#9aa4af">USB header and the coin battery.</text>
+<text x="290" y="226" font-size="19" fill="#e6edf3" font-weight="500">Then use the four pins on the</text><text x="290" y="253" font-size="19" fill="#e6edf3" font-weight="500">row that has the gap.</text>
+<path d="M44 338 H194.804 L211.804 305.624 L228.804 338 H620 a16 16 0 0 1 16 16 V660 a16 16 0 0 1 -16 16 H44 a16 16 0 0 1 -16 -16 V354 a16 16 0 0 1 16 -16 Z" fill="#161b22" stroke="#6b7785" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="202.304" y="282.624" width="19" height="16" rx="4" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+<g id="f-panel">
+<rect x="52" y="462" width="560" height="150" rx="10" fill="#0d1117" stroke="#46525f" stroke-width="2.5"/>
+<rect x="95" y="547" width="42" height="42" rx="6" fill="none" stroke="#3a4552" stroke-width="2.5"/><rect x="107" y="559" width="18" height="18" rx="3" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<rect x="203" y="547" width="42" height="42" rx="6" fill="none" stroke="#3a4552" stroke-width="2.5"/><rect x="215" y="559" width="18" height="18" rx="3" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<rect x="311" y="547" width="42" height="42" rx="6" fill="none" stroke="#3a4552" stroke-width="2.5"/><rect x="323" y="559" width="18" height="18" rx="3" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<rect x="419" y="547" width="42" height="42" rx="6" fill="none" stroke="#3a4552" stroke-width="2.5"/><rect x="431" y="559" width="18" height="18" rx="3" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<rect x="527" y="547" width="42" height="42" rx="6" fill="none" stroke="#3a4552" stroke-width="2.5"/><rect x="539" y="559" width="18" height="18" rx="3" fill="none" stroke="#5b6672" stroke-width="2.5"/>
+<rect x="519" y="485" width="58" height="42" rx="6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="6 5"/><text x="548" y="513" font-size="19" fill="#e6edf3" font-weight="700" text-anchor="middle">gap</text>
+<path d="M116 430 V498" fill="none" stroke="#b8540c" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M116 430 V498" fill="none" stroke="#e8731a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="95" y="485" width="42" height="42" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="105" y="495" width="22" height="22" rx="4" fill="#e8731a"/>
+<rect x="65" y="358" width="102" height="76" rx="9" fill="#0d1117" stroke="#e8731a" stroke-width="2.5"/><text x="116" y="385" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="middle">PWR_LED+</text><g><rect x="86.9463" y="397" width="58.1074" height="28" rx="14" fill="#b8540c"/><text x="116" y="417.84" font-size="19" fill="#ffffff" font-weight="700" text-anchor="middle">a30</text></g>
+<path d="M224 430 V498" fill="none" stroke="#b8540c" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M224 430 V498" fill="none" stroke="#e8731a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="203" y="485" width="42" height="42" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="213" y="495" width="22" height="22" rx="4" fill="#e8731a"/>
+<rect x="173" y="358" width="102" height="76" rx="9" fill="#0d1117" stroke="#e8731a" stroke-width="2.5"/><text x="224" y="385" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="middle">PWR_LED-</text><g><rect x="195.976" y="397" width="56.0486" height="28" rx="14" fill="#b8540c"/><text x="224" y="417.84" font-size="19" fill="#ffffff" font-weight="700" text-anchor="middle">a27</text></g>
+<path d="M332 430 V498" fill="none" stroke="#1b5fc1" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M332 430 V498" fill="none" stroke="#2f81f7" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="311" y="485" width="42" height="42" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="321" y="495" width="22" height="22" rx="4" fill="#2f81f7"/>
+<rect x="281" y="358" width="102" height="76" rx="9" fill="#0d1117" stroke="#2f81f7" stroke-width="2.5"/><text x="332" y="385" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="middle">PWR_BTN</text><g><rect x="303.368" y="397" width="57.2643" height="28" rx="14" fill="#1b5fc1"/><text x="332" y="417.84" font-size="19" fill="#ffffff" font-weight="700" text-anchor="middle">a23</text></g>
+<path d="M440 430 V498" fill="none" stroke="#1b5fc1" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M440 430 V498" fill="none" stroke="#2f81f7" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="419" y="485" width="42" height="42" rx="6" fill="#05070a" stroke="#3a4552" stroke-width="2"/><rect x="429" y="495" width="22" height="22" rx="4" fill="#2f81f7"/>
+<rect x="389" y="358" width="102" height="76" rx="9" fill="#0d1117" stroke="#2f81f7" stroke-width="2.5"/><text x="440" y="385" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="middle">PWR_BTN</text><g><rect x="411.516" y="397" width="56.9674" height="28" rx="14" fill="#1b5fc1"/><text x="440" y="417.84" font-size="19" fill="#ffffff" font-weight="700" text-anchor="middle">a22</text></g>
+</g>
+<text x="498" y="417" font-size="16.5" fill="#9aa4af">← breadboard</text><text x="520" y="438" font-size="16.5" fill="#9aa4af">holes</text>
+<path d="M52 644 H612" fill="none" stroke="#6b7785" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 8"/>
+<rect x="190" y="632" width="284" height="24" fill="#161b22"/><text x="332" y="650" font-size="17" fill="#9aa4af" text-anchor="middle">bottom edge of the motherboard</text>
+</svg>
