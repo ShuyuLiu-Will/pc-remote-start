@@ -1,0 +1,4 @@
+build/
+*.kicad_prl
+# uses drawings from the ASUS manual
+f_panel.png
