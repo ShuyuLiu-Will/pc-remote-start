@@ -129,4 +129,6 @@ The [full schematic (PDF)](hardware/pc-remote-start.pdf) explains why each part 
 
 [MIT](LICENSE). You can use, change and share this project, as long as you keep the copyright notice and the licence text with it.
 
+One exception: the footprints in [`hardware/pcb/pc-remote-start.pretty`](hardware/pcb/pc-remote-start.pretty) and the TLP172AM symbol come from KiCad's libraries. They keep [KiCad's licence](hardware/pcb/pc-remote-start.pretty/LICENSE.md), which lets you use them in your own boards.
+
 <sub>This project isn't connected with Apple, ASUS or Jaycar.</sub>
