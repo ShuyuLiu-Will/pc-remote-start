@@ -36,7 +36,9 @@ Plug the ESP32 into a USB port on the back of the PC, shut the PC down, and look
 
 ## 2. Load the firmware
 
-Use any computer that is on. Install [arduino-cli](https://arduino.github.io/arduino-cli/), open a terminal, then add the ESP32 boards and the HomeSpan library:
+You can do this step in your browser, on the [install page](https://shuyuliu-will.github.io/pc-remote-start/#install). Then carry on with [step 3](#3-add-it-to-apple-home).
+
+To use arduino-cli instead, take any computer that is on. Install [arduino-cli](https://arduino.github.io/arduino-cli/), open a terminal, then add the ESP32 boards and the HomeSpan library:
 
 ```bash
 arduino-cli core install esp32:esp32 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json

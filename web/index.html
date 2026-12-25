@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Remote Start: turn your PC on and off from Apple Home</title>
+  <meta name="description" content="Start or shut down your desktop PC from Apple Home with a small ESP32 board. Install the firmware from your browser, then follow the build guide.">
+  <link rel="canonical" href="https://shuyuliu-will.github.io/pc-remote-start/">
+
+  <!-- the preview when someone shares the link -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shuyuliu-will.github.io/pc-remote-start/">
+  <meta property="og:title" content="PC Remote Start">
+  <meta property="og:description" content="Start or shut down your desktop PC from Apple Home, like the remote start on a car.">
+  <meta property="og:image" content="https://shuyuliu-will.github.io/pc-remote-start/overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ESP Web Tools makes the Install button work -->
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#install">Install</a>
+    <a href="https://github.com/ShuyuLiu-Will/pc-remote-start/blob/main/docs/build-guide.md">Build guide</a>
+    <a href="https://github.com/ShuyuLiu-Will/pc-remote-start#what-you-need">Parts</a>
+    <a href="https://github.com/ShuyuLiu-Will/pc-remote-start">GitHub</a>
+  </nav>
+  <h1><img src="icon.svg" alt="" width="72" height="72">PC Remote Start</h1>
+  <p>Start or shut down your desktop PC from Apple Home, like the remote start on a car.</p>
+  <img class="overview" src="overview.png" width="1920" height="870" alt="A tap in Apple Home reaches the ESP32 over Wi-Fi. The finger presses the PC's power button, and the eye watches the power light and reports the real state back.">
+</header>
+
+<main>
+  <section class="intro">
+    <p>A small ESP32 board sits inside the PC and shows up in Apple Home as a switch called "Desktop". Tap the switch and it presses the power button for you. It also watches the power light, so the switch shows whether the PC is really on.</p>
+    <ul>
+      <li><b>Works away from home</b> through an Apple TV or HomePod, with no extra app or account.</li>
+      <li><b>The button on the case still works</b> as before.</li>
+      <li><b>No soldering.</b> Everything plugs into a breadboard.</li>
+      <li><b>Tried on one PC so far,</b> an ASUS ROG Crosshair X870E Dark Hero with Ubuntu.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Set it up</h2>
+    <p>Do the first three steps before any wiring. You need an ESP32 board with 38 pins, a Micro-USB cable that carries data, and a computer. The <a href="https://github.com/ShuyuLiu-Will/pc-remote-start#what-you-need">parts list</a> has everything for the whole build.</p>
+    <p>Open this page on your phone too, because the installer covers these steps on the computer.</p>
+
+    <ol class="steps">
+      <li id="install">
+        <h3>Install the firmware</h3>
+
+        <div class="panel">
+          <esp-web-install-button manifest="manifest.json">
+            <button slot="activate">Install</button>
+            <b slot="unsupported">This browser can't install it.</b>
+          </esp-web-install-button>
+          <p>You need a computer with Chrome, Edge or Firefox (151 or newer). Safari, iPhones and iPads can't do this.</p>
+        </div>
+
+        <div class="words">
+          <p>This puts the project's program on the ESP32.</p>
+          <ol>
+            <li>Plug the ESP32 into the computer and press <b>Install</b> on this page.</li>
+            <li>Choose the ESP32 in the list and press <b>Connect</b>. Its name usually has "CP210", "CH340" or "USB Serial" in it.</li>
+            <li>Press <b>Install PC Remote Start</b>.</li>
+            <li>The first time, tick <b>Erase device</b>. When you update it later, leave this empty to keep your Wi-Fi and Apple Home settings. Press <b>Next</b>.</li>
+            <li>Press <b>Install</b> and wait about 2 minutes.</li>
+          </ol>
+          <p>Firefox asks you to install an add-on first, which is normal. Its button says <b>Allow</b> instead of Connect.</p>
+          <p class="note">This way of installing is new, and nobody has tried it on a real ESP32 yet. If it goes wrong, the <a href="https://github.com/ShuyuLiu-Will/pc-remote-start/blob/main/docs/build-guide.md#2-load-the-firmware">build guide</a> shows another way.</p>
+        </div>
+      </li>
+
+      <li>
+        <h3>Connect it to your Wi-Fi</h3>
+
+        <div class="words">
+          <ol>
+            <li>When the install is finished, press <b>Next</b>, then <b>Logs &amp; Console</b>.</li>
+            <li>Type a capital <kbd>W</kbd> in the bottom line and press Enter. A few seconds later, you see a list of Wi-Fi networks.</li>
+            <li>Type the number of your network and press Enter.</li>
+            <li>Type your Wi-Fi password and press Enter.</li>
+          </ol>
+          <p>The ESP32 asks for the network and the password, but you only see each question after you've answered it. So when the list stops, just type.</p>
+          <p>The ESP32 only uses 2.4 GHz Wi-Fi. The password is saved on the ESP32, and this page doesn't send it anywhere.</p>
+        </div>
+
+        <figure class="panel">
+          <pre>*** WiFi Setup - Scanning for Networks...
+
+  1) Example Wi-Fi
+  2) Example Cafe
+  3) Example Neighbour
+
+&gt;&gt;&gt; WiFi SSID: Example Wi-Fi
+&gt;&gt;&gt; WiFi PASS: ex************rd
+
+*** WiFi Credentials SAVED!  Restarting ***
+...
+WiFi Connected!</pre>
+          <figcaption>You'll see a lot of other lines too. It's done when it says "WiFi Connected!".</figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <h3>Add it to Apple Home</h3>
+
+        <div class="words">
+          <ol>
+            <li>In the Home app, tap + &gt; Add Accessory &gt; More Options and choose Desktop.</li>
+            <li>Tap Add Anyway when it says the accessory is not certified.</li>
+            <li>Enter the code <b>466-37-726</b>.</li>
+          </ol>
+          <p>Keep the ESP32 plugged in for this. Nothing is wired yet, so the switch goes back to off 10 seconds after you turn it on.</p>
+        </div>
+
+        <p class="panel code"><b>466-37-726</b> HomeSpan's default code</p>
+      </li>
+
+      <li>
+        <h3>Put it in your PC</h3>
+
+        <div class="words">
+          <p>The build guide shows where every part goes, how to connect it to the motherboard, and how to test it.</p>
+          <p><a class="button" href="https://github.com/ShuyuLiu-Will/pc-remote-start/blob/main/docs/build-guide.md">Open the build guide</a></p>
+        </div>
+
+        <a href="https://github.com/ShuyuLiu-Will/pc-remote-start/blob/main/docs/build-guide.md#4-put-it-together"><img src="breadboard.png" width="2058" height="2418" loading="lazy" alt="Breadboard layout, with the hole for every part and lead"></a>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>If something is wrong</h2>
+    <dl>
+      <div>
+        <dt>Your ESP32 isn't in the list</dt>
+        <dd>Try another USB cable, because some only carry power. If that doesn't help, close the list without choosing anything, and you'll see which driver to install.</dd>
+      </div>
+      <div>
+        <dt>The port won't open</dt>
+        <dd>Close other programs that use the ESP32, such as the Arduino IDE. On Linux, run <code>sudo usermod -aG dialout $USER</code>, then log out and back in.</dd>
+      </div>
+      <div>
+        <dt>The install fails at the start</dt>
+        <dd>Hold the BOOT button on the ESP32 while you press Install again.</dd>
+      </div>
+      <div>
+        <dt>You closed the window too early</dt>
+        <dd>Press Install on this page, choose your ESP32 again, then press Logs &amp; Console.</dd>
+      </div>
+      <div>
+        <dt>It never says "WiFi Connected!"</dt>
+        <dd>Type <kbd>W</kbd> again and check the password. The network has to be 2.4 GHz.</dd>
+      </div>
+      <div>
+        <dt>Desktop isn't in the Home app's list</dt>
+        <dd>Connect your phone to the same home network as the ESP32, and check that the ESP32 still has power.</dd>
+      </div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p>The firmware on this page is built from the code on <a href="https://github.com/ShuyuLiu-Will/pc-remote-start">GitHub</a> each time the code changes. It's made with <a href="https://github.com/HomeSpan/HomeSpan">HomeSpan</a>, a HomeKit library for the ESP32, and the <a href="https://github.com/espressif/arduino-esp32">Arduino core for the ESP32</a>. The Install button is <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>.</p>
+  <p>You can use, change and share this project under the <a href="https://github.com/ShuyuLiu-Will/pc-remote-start/blob/main/LICENSE">MIT licence</a>.</p>
+  <p>This project isn't connected with Apple, ASUS or Jaycar.</p>
+</footer>
+
+</body>
+</html>

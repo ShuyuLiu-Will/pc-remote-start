@@ -1,0 +1,61 @@
+name: Web installer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# let a running publish finish before the next one starts
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v7
+
+      - name: Install arduino-cli
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 1.5.1
+
+      - name: Install the ESP32 boards and HomeSpan
+        run: |
+          arduino-cli core install esp32:esp32@3.3.12 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli lib install HomeSpan@2.1.8
+
+      - name: Compile the firmware
+        run: arduino-cli compile --build-path build/firmware firmware/pc-remote-start
+
+      # the page shows the date of the newest commit as the firmware's version
+      - name: Put the page together
+        run: |
+          cp -r web build/site
+          cp docs/images/overview.png docs/images/breadboard.png build/site
+          mkdir build/site/firmware
+          cp build/firmware/pc-remote-start.ino.bootloader.bin build/site/firmware/bootloader.bin
+          cp build/firmware/pc-remote-start.ino.partitions.bin build/site/firmware/partitions.bin
+          cp build/firmware/boot_app0.bin build/site/firmware/boot_app0.bin
+          cp build/firmware/pc-remote-start.ino.bin build/site/firmware/pc-remote-start.bin
+          sed -i "s/VERSION/$(git log -1 --format=%cs)/" build/site/manifest.json
+
+      - name: Upload the page
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/site
+
+      - name: Publish the page
+        id: publish
+        uses: actions/deploy-pages@v5

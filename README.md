@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://shuyuliu-will.github.io/pc-remote-start/">Install page</a> &nbsp;•&nbsp;
   <a href="docs/build-guide.md">Build guide</a> &nbsp;•&nbsp;
   <a href="#what-you-need">Parts</a> &nbsp;•&nbsp;
   <a href="#the-circuit">Schematic</a> &nbsp;•&nbsp;
@@ -50,7 +51,7 @@ A small ESP32 board sits inside the PC and shows up in Apple Home as a switch ca
 The **[build guide](docs/build-guide.md)** shows every step with pictures.
 
 1. **Check the power.** The ESP32 has to stay on while the PC is off.
-2. **Load the firmware** and connect the ESP32 to your Wi-Fi.
+2. **Load the firmware** [from your browser](https://shuyuliu-will.github.io/pc-remote-start/) or with `arduino-cli`, and connect the ESP32 to your Wi-Fi.
 3. **Add it to Apple Home.**
 4. **Put it together.** Plug the parts into the breadboard, then connect it between the motherboard and the case.
 5. **Test it.**
@@ -90,6 +91,7 @@ The [full schematic (PDF)](hardware/pc-remote-start.pdf) explains why each part 
 | [`firmware/pc-remote-start`](firmware/pc-remote-start) | The ESP32's program, made with [HomeSpan](https://github.com/HomeSpan/HomeSpan) |
 | [`hardware`](hardware) | The KiCad schematic and its PDF |
 | [`docs`](docs) | The build guide, and its pictures as SVG files you can edit |
+| [`web`](web) | The install page, which GitHub publishes with fresh firmware after every change |
 
 ## Licence
 

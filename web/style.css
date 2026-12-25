@@ -1,0 +1,318 @@
+/* the same colours as the pictures: blue is the power button, orange is the power light */
+:root {
+  color-scheme: light dark;
+  --blue: #2f81f7;
+  --orange: #e8731a;
+  --page: #ffffff;
+  --text: #1f2328;
+  --soft: #59636e;
+  --line: #d1d9e0;
+  --box: #f6f8fa;
+  --link: #0969da;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d1117;
+    --text: #f0f6fc;
+    --soft: #9198a1;
+    --line: #3d444d;
+    --box: #151b23;
+    --link: #4493f8;
+  }
+}
+
+*, ::before, ::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+}
+
+/* every part has the same left and right edges */
+header, main, footer {
+  padding: 1rem max(1rem, 50% - 31rem);
+}
+
+a {
+  color: var(--link);
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+}
+
+h3 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+}
+
+p, ol, ul {
+  margin: 0 0 1rem;
+}
+
+ol, ul {
+  padding-left: 1.4rem;
+}
+
+li + li {
+  margin-top: 0.5rem;
+}
+
+section {
+  margin: 2rem 0 3.5rem;
+}
+
+/* the dark part at the top, which the picture melts into */
+header {
+  background: #0d1117;
+  color: #f0f6fc;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  justify-content: flex-end;
+}
+
+nav a {
+  color: #9198a1;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #f0f6fc;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  font-size: clamp(2.1rem, 7vw, 3.75rem);
+  font-weight: 800;
+}
+
+h1 img {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+header p {
+  margin: 0.75rem 0 1rem;
+  color: #9198a1;
+  font-size: 1.25rem;
+}
+
+/* cut the thin frame off the picture */
+.overview {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: inset(1%);
+}
+
+.intro p {
+  font-size: 1.25rem;
+}
+
+/* the steps hang on one wire, like the lines in the pictures */
+.steps {
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 3.5rem 3.5rem;
+  counter-increment: step;
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  top: -0.4rem;
+  left: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--blue);
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: calc(2.5rem - 6px);
+  text-align: center;
+}
+
+.steps > li::after {
+  content: "";
+  position: absolute;
+  top: 2.1rem;
+  bottom: 0.4rem;
+  left: calc(1.25rem - 1.5px);
+  border-left: 3px solid var(--blue);
+}
+
+/* the last step is orange, and the wire stops there */
+.steps > li:last-child {
+  padding-bottom: 0;
+}
+
+.steps > li:last-child::before {
+  border-color: var(--orange);
+}
+
+.steps > li:last-child::after {
+  display: none;
+}
+
+.steps img {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+}
+
+/* dark boxes in the same style as the pictures */
+.panel {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem;
+  border: 2px solid #30363d;
+  border-radius: 0.75rem;
+  background: #0d1117;
+  color: #f0f6fc;
+}
+
+.panel p, figcaption {
+  margin: 1rem 0 0;
+  color: #9198a1;
+  font-size: 0.95rem;
+}
+
+pre {
+  margin: 0;
+  font: 0.8rem/1.6 ui-monospace, monospace;
+  white-space: pre-wrap;
+}
+
+.code {
+  color: #9198a1;
+  text-align: center;
+}
+
+.code b {
+  display: block;
+  color: #f0f6fc;
+  font-size: 2.25rem;
+  line-height: 1.3;
+}
+
+button, .button {
+  display: inline-block;
+  padding: 0.8rem 2.25rem;
+  border: 0;
+  border-radius: 2rem;
+  background: #1f6feb;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.panel button {
+  width: 100%;
+}
+
+button:hover, .button:hover {
+  background: #1a5fcc;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* until ESP Web Tools has loaded, the button can't do anything */
+esp-web-install-button:not(:defined) > * {
+  display: none;
+}
+
+esp-web-install-button:not(:defined)::before {
+  content: "Loading the installer...";
+}
+
+.note {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--orange);
+  background: var(--box);
+}
+
+kbd, code {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--line);
+  border-radius: 0.3em;
+  background: var(--box);
+  font: 0.9em ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+dl {
+  margin: 0;
+}
+
+dl div {
+  margin-bottom: 1.25rem;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+/* on a computer, use the space on the right too */
+@media (min-width: 56rem) {
+  .intro, dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+
+  .steps > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  h3 {
+    grid-column: 1 / -1;
+  }
+
+  .words {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
