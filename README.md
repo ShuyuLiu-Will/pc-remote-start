@@ -19,13 +19,13 @@
 
 A small ESP32 board sits inside the PC and shows up in Apple Home as a switch called "Desktop". Tap the switch and it presses the power button for you. It also watches the power light, so the switch shows whether the PC is really on, even when someone uses the button on the case.
 
-- **Made to work away from home** through an Apple TV or HomePod, with no extra app or account.
+- **Works away from home** through an Apple TV or HomePod, with no extra app or account.
 - **The button on the case still works** as before.
 - **The pins never touch.** The finger and the eye are optocouplers, small chips that pass a signal across as light. The ESP32's pins never connect to the motherboard's pins. Only the USB cable joins the two grounds.
 - **No soldering.** Everything plugs into a breadboard.
 
 > [!NOTE]
-> **Status, 25 December 2026:** it's built and wired up, and Apple Home correctly shows that the PC is on. Two things haven't been tested yet: turning the real PC off and on from Apple Home, and using the switch away from home.
+> **Status, 25 December 2026:** it works. I turned my PC off and on from Apple Home, and I also started it over mobile data, without the home Wi-Fi. Two things haven't been tested yet: turning the PC off at the login screen, and turning it off while it's asleep.
 
 ## What you need
 
@@ -80,7 +80,7 @@ The **[circuit board guide](docs/board-guide.md)** shows how to order it with th
 
 ## How it behaves
 
-This is how it's designed to work. Off and on haven't been tested on the real PC yet.
+Turning the PC off and on is tested on the real PC. The row about sleep isn't tested yet.
 
 | Action | Result |
 |---|---|

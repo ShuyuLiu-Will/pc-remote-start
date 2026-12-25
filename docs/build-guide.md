@@ -136,7 +136,7 @@ If the light stayed on in step 1, the ESP32 would think the PC is always on. Rea
 
 1. With the PC on, the switch should show on.
 2. Turn the switch off. Ubuntu shows its power-off window and shuts down after 60 seconds.
-3. Turn the switch on. The PC should start.
+3. Turn the switch on. The PC should start. Switch off Wi-Fi on your phone first if you also want to test it as if you were away from home.
 4. Press the button on the case. The switch should follow.
 5. Start the PC again and turn the switch off at the login screen, before anyone logs in. This hasn't been tried yet.
 
@@ -151,7 +151,7 @@ Before you move any wire, shut the PC down, switch off the power supply and unpl
 | The PC doesn't react | Swap the leads in a22 and a23. This does no harm. |
 | The switch always shows off | Look at the case light while the PC is on. If it's dark, LED+ and LED- are swapped or on the wrong pins. If it's lit, check that optocoupler 2 has its dot at e26. If that's right too, change the 470 ohm resistor to 220 ohm (red, red, black, black, brown). |
 | The switch always shows on | The case light stays lit while the PC is off. See [If the case light never goes out](#if-the-case-light-never-goes-out). |
-| The switch goes back to on after 3 minutes | Ubuntu ignored the button. The screen was locked, or someone clicked Cancel. |
+| The switch goes back to on after 3 minutes | If the screen was locked or someone clicked Cancel, Ubuntu ignored the button. If not, the press probably didn't reach the PC. Press the button on the case once, briefly. If nothing happens, a lead in row 22 or 23 is loose. If the power-off window appears, click Cancel, then check the lead from j10 to j20, the 100 ohm resistor and optocoupler 1. |
 | Home says No Response | The ESP32 has lost power or Wi-Fi. Check its light first. |
 | The wires keep coming loose | See [Make it last](#make-it-last). |
 
