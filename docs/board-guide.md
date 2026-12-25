@@ -91,13 +91,15 @@ Do this at a table:
 
 ### Connect the PC
 
+Are you using the [printed case](case-guide.md)? Then open its steps too, because the cables have to go through its cap first.
+
 1. Shut the PC down, switch off the power supply at the back and unplug it.
 2. Press the power button on the case once, then touch bare metal on the case to get rid of static.
 3. Unplug the case's plugs from F_PANEL and put them on the board's CASE pins.
 4. Plug the two cables into the board and the 2x5 plug onto F_PANEL.
 5. Plug in the USB-C cable. Run it out through an empty expansion slot to the port that passed the power check, or to a phone charger.
 
-- **Keep the back of the board off bare metal.** Use plastic spacers and plastic screws (M2), or a printed case.
+- **Keep the back of the board off bare metal.** Use plastic spacers and plastic screws (M2), or the [printed case](case-guide.md).
 - **Keep the ESP32's antenna end away from metal**, about 15 mm or more, and near a glass panel if you have one. Steel blocks Wi-Fi.
 
 ## 6. Test it

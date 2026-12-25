@@ -10,6 +10,7 @@
   <a href="docs/build-guide.md">Build guide</a> &nbsp;•&nbsp;
   <a href="#what-you-need">Parts</a> &nbsp;•&nbsp;
   <a href="#the-circuit-board">Circuit board</a> &nbsp;•&nbsp;
+  <a href="#the-case">Case</a> &nbsp;•&nbsp;
   <a href="#the-circuit">Schematic</a> &nbsp;•&nbsp;
   <a href="firmware/pc-remote-start/pc-remote-start.ino">Firmware</a> &nbsp;•&nbsp;
   <a href="docs/build-guide.md#if-something-is-wrong">Troubleshooting</a>
@@ -78,6 +79,20 @@ The breadboard is for trying it out. This board does the same job without loose 
 
 The **[circuit board guide](docs/board-guide.md)** shows how to order it with the parts soldered on, and how to fit it. The picture is made from the design files. The board passes all of KiCad's checks, but **nobody has built one yet**.
 
+## The case
+
+Pebble is a 3D-printed case for the circuit board. It keeps the board off bare metal, and magnets hold it to the steel inside the PC.
+
+<p align="center">
+  <a href="docs/case-guide.md"><img src="docs/images/case.jpg" alt="A small white case with rounded edges and a dark grey cap" width="720"></a>
+</p>
+
+- **Small.** It's 54 x 70 x 24 mm.
+- **No glue and no supports.** It's three parts to print, with four magnets and two screws.
+- **Room for the plugs.** All cables leave through the cap.
+
+The **[case guide](docs/case-guide.md)** has the files to print, the settings and every step. The picture is made from the design files. The case has only been checked on the computer, and **nobody has printed one yet**.
+
 ## How it behaves
 
 Turning the PC off and on is tested on the real PC. The row about sleep isn't tested yet.
@@ -107,6 +122,7 @@ The [full schematic (PDF)](hardware/pc-remote-start.pdf) explains why each part 
 | [`firmware/pc-remote-start`](firmware/pc-remote-start) | The ESP32's program, made with [HomeSpan](https://github.com/HomeSpan/HomeSpan) |
 | [`hardware`](hardware) | The breadboard circuit as a KiCad schematic and a PDF |
 | [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad files, a 3D model, and the files for the factory |
+| [`hardware/case`](hardware/case) | The case: STL files to print and STEP files to edit |
 | [`docs`](docs) | The guides and their pictures. The drawings are SVG files you can edit. |
 
 <sub>This project isn't connected with Apple, ASUS or Jaycar.</sub>
