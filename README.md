@@ -125,4 +125,8 @@ The [full schematic (PDF)](hardware/pc-remote-start.pdf) explains why each part 
 | [`hardware/case`](hardware/case) | The case: STL files to print and STEP files to edit |
 | [`docs`](docs) | The guides and their pictures. The drawings are SVG files you can edit. |
 
+## Licence
+
+[MIT](LICENSE). You can use, change and share this project, as long as you keep the copyright notice and the licence text with it.
+
 <sub>This project isn't connected with Apple, ASUS or Jaycar.</sub>
