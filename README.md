@@ -91,4 +91,8 @@ The [full schematic (PDF)](hardware/pc-remote-start.pdf) explains why each part 
 | [`hardware`](hardware) | The KiCad schematic and its PDF |
 | [`docs`](docs) | The build guide, and its pictures as SVG files you can edit |
 
+## Licence
+
+[MIT](LICENSE). You can use, change and share this project, as long as you keep the copyright notice and the licence text with it.
+
 <sub>This project isn't connected with Apple, ASUS or Jaycar.</sub>
